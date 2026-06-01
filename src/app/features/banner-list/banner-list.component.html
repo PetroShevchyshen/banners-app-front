@@ -1,0 +1,55 @@
+<div class="list-page">
+  <header class="list-header">
+    <div class="header-content">
+      <div class="header-title">
+        <span class="header-icon">◈</span>
+        <h1>Банери</h1>
+        @if (banners().length > 0) {
+          <span class="banner-count">
+            {{ banners().length }}
+          </span>
+        }
+      </div>
+      <button
+        mat-flat-button
+        class="create-btn"
+        (click)="navigateToCreate()"
+      >
+        <mat-icon>add</mat-icon>
+        Новий банер
+      </button>
+    </div>
+  </header>
+
+  <main class="list-content">
+    
+    @if (loading()) {
+      <div class="state-container">
+        <mat-spinner diameter="48"></mat-spinner>
+        <p>Завантаження банерів...</p>
+      </div>
+    } @else {
+      <div class="banners-grid">
+        @for (banner of banners(); track trackById($index, banner)) {
+          <app-banner-card
+            [banner]="banner"
+            [imageUrl]="buildImageUrl(banner)"
+            (edit)="onEdit(banner)"
+            (delete)="onDelete(banner)"
+          ></app-banner-card>
+        } @empty {
+          <div class="empty-state">
+            <div class="empty-icon">◻</div>
+            <h2>Банерів ще немає</h2>
+            <p>Створіть перший банер, щоб почати роботу</p>
+            <button mat-flat-button class="create-btn" (click)="navigateToCreate()">
+              <mat-icon>add</mat-icon>
+              Створити банер
+            </button>
+          </div>
+        }
+      </div>
+    }
+
+  </main>
+</div>

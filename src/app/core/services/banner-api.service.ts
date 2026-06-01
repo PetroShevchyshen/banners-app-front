@@ -7,12 +7,13 @@ import {
   CreateBannerPayload,
   UpdateBannerPayload,
 } from '../models/banner.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
 })
 export class BannerApiService {
-  private readonly apiUrl = `${import.meta.env.NG_APP_API_URL}/banners`;
+  private readonly apiUrl = `${environment.apiUrl}/banners`;
 
   httpClient: HttpClient = inject(HttpClient);
 

@@ -5,6 +5,7 @@ import {
   inject,
   signal,
   computed,
+  DestroyRef,
 } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -39,15 +40,14 @@ import { ImageConverterService, ImageData } from '../../core/services/image-conv
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class BannerFormComponent implements OnInit {
-  // Сервіси через сучасну функцію inject()
   private readonly fb = inject(FormBuilder);
   private readonly bannerState = inject(BannerStateService);
   private readonly imageConverter = inject(ImageConverterService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly destroyRef = inject(DestroyRef);
 
-  // Стан компонента переведено на Signals
   form!: FormGroup;
   editId: string | null = null;
   isEditMode = false;
@@ -60,7 +60,6 @@ export class BannerFormComponent implements OnInit {
 
   loading$ = this.bannerState.loading;
 
-  // Обчислювальний сигнал для геттера (автоматично оновлює шаблон)
   nameControl = computed(() => this.form?.get('name'));
 
   ngOnInit(): void {
@@ -79,13 +78,11 @@ export class BannerFormComponent implements OnInit {
   private loadBannerForEdit(id: string): void {
     this.bannerState
       .getBannerById(id)
-      .pipe(takeUntilDestroyed()) // Автоматично відписується при знищенні компонента
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (banner) => {
           this.form.patchValue({ name: banner.name });
-          this.imagePreviewUrl.set(
-            this.imageConverter.buildDataUrl(banner.imageBase64, banner.imageMimeType),
-          );
+          this.imagePreviewUrl.set(banner.imageBase64);
           this.selectedImage.set({
             base64: banner.imageBase64,
             mimeType: banner.imageMimeType,
@@ -138,13 +135,11 @@ export class BannerFormComponent implements OnInit {
 
     this.imageConverter
       .convertToBase64(file)
-      .pipe(takeUntilDestroyed())
+      .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (imageData) => {
           this.selectedImage.set(imageData);
-          this.imagePreviewUrl.set(
-            this.imageConverter.buildDataUrl(imageData.base64, imageData.mimeType),
-          );
+          this.imagePreviewUrl.set(imageData.base64);
         },
         error: () => {
           this.imageError.set('Помилка конвертації файлу');
@@ -182,7 +177,7 @@ export class BannerFormComponent implements OnInit {
         ? this.bannerState.updateBanner(this.editId, payload)
         : this.bannerState.createBanner(payload);
 
-    operation$.pipe(takeUntilDestroyed()).subscribe({
+    operation$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe({
       next: () => {
         const msg = this.isEditMode ? 'Банер оновлено' : 'Банер створено';
         this.snackBar.open(msg, 'OK', { duration: 3000 });

@@ -1,0 +1,48 @@
+<article class="banner-card">
+  <div class="card-image">
+    
+    @if (!imageError()) {
+      <img
+        [src]="imageUrl()"
+        [alt]="banner().name"
+        (error)="onImageError()"
+      />
+    } @else {
+      <div class="image-placeholder">
+        <mat-icon>broken_image</mat-icon>
+      </div>
+    }
+
+    <div class="card-overlay">
+      <button
+        mat-icon-button
+        class="action-btn edit-btn"
+        matTooltip="Редагувати"
+        (click)="onEdit()"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button
+        mat-icon-button
+        class="action-btn delete-btn"
+        matTooltip="Видалити"
+        (click)="onDelete()"
+      >
+        <mat-icon>delete</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  <div class="card-body">
+    <h3 class="card-title">{{ banner().name }}</h3>
+    <div class="card-meta">
+      <span class="card-date">
+        <mat-icon class="meta-icon">schedule</mat-icon>
+        {{ formatDate(banner().updatedAt) }}
+      </span>
+      <span class="card-type">
+        {{ banner().imageMimeType.split('/')[1].toUpperCase() }}
+      </span>
+    </div>
+  </div>
+</article>
