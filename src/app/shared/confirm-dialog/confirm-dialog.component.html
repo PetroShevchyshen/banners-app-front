@@ -1,0 +1,29 @@
+<div class="dialog-container">
+  <div class="dialog-icon">
+    <mat-icon>warning_amber</mat-icon>
+  </div>
+
+  <h2 mat-dialog-title>{{ data.title }}</h2>
+
+  <mat-dialog-content>
+    <p>{{ data.message }}</p>
+  </mat-dialog-content>
+
+  <mat-dialog-actions align="end">
+    <button
+      mat-stroked-button
+      class="cancel-btn"
+      (click)="onCancel()"
+    >
+      {{ data.cancelLabel || 'Скасувати' }}
+    </button>
+
+    <button
+      mat-flat-button
+      class="confirm-btn"
+      (click)="onConfirm()"
+    >
+      {{ data.confirmLabel || 'Підтвердити' }}
+    </button>
+  </mat-dialog-actions>
+</div>
