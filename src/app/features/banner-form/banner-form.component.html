@@ -1,0 +1,148 @@
+<div class="form-page">
+  <header class="form-header">
+    <div class="header-content">
+      <button mat-icon-button class="back-btn" (click)="goBack()" matTooltip="Назад до списку">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <div class="header-title">
+        <span class="header-icon">◈</span>
+        <h1>{{ isEditMode ? 'Редагувати банер' : 'Новий банер' }}</h1>
+      </div>
+    </div>
+  </header>
+
+  <main class="form-content">
+    <div class="form-card">
+      @if (isSaving()) {
+        <mat-progress-bar mode="indeterminate" class="saving-bar" />
+      }
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+
+        <section class="form-section">
+          <h2 class="section-label">Назва банера</h2>
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Введіть назву</mat-label>
+            <input
+              matInput
+              formControlName="name"
+              placeholder="Наприклад: Літній розпродаж 2025"
+              autocomplete="off"
+            />
+            @if (nameControl()?.hasError('required')) {
+              <mat-error>Назва обов'язкова</mat-error>
+            }
+            @if (nameControl()?.hasError('minlength')) {
+              <mat-error>Мінімум 2 символи</mat-error>
+            }
+            @if (nameControl()?.hasError('maxlength')) {
+              <mat-error>Максимум 100 символів</mat-error>
+            }
+          </mat-form-field>
+        </section>
+
+        <section class="form-section">
+          <h2 class="section-label">Зображення</h2>
+
+          @if (!imagePreviewUrl()) {
+            <div
+              class="upload-zone"
+              [class.dragging]="isDragging()"
+              [class.has-error]="imageError()"
+              (dragover)="onDragOver($event)"
+              (dragleave)="onDragLeave()"
+              (drop)="onDrop($event)"
+              (click)="fileInput.click()"
+              role="button"
+              tabindex="0"
+              (keydown.enter)="fileInput.click()"
+              aria-label="Завантажити зображення"
+            >
+              <input
+                #fileInput
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                (change)="onFileSelected($event)"
+                style="display: none"
+              />
+              <div class="upload-icon">
+                <mat-icon>cloud_upload</mat-icon>
+              </div>
+              <p class="upload-title">Перетягніть зображення сюди</p>
+              <p class="upload-subtitle">або <span class="upload-link">оберіть файл</span></p>
+              <p class="upload-hint">JPG, PNG, WEBP · до 5 MB</p>
+            </div>
+          } @else {
+            <div class="image-preview-container">
+              <div class="image-preview">
+                <img [src]="imagePreviewUrl()" alt="Preview" />
+                <button
+                  type="button"
+                  mat-icon-button
+                  class="remove-image-btn"
+                  (click)="clearImage()"
+                  matTooltip="Видалити зображення"
+                >
+                  <mat-icon>close</mat-icon>
+                </button>
+              </div>
+              
+              @if (selectedImage() && selectedImage()!.fileSize > 0) {
+                <div class="image-meta">
+                  <mat-icon class="meta-icon">image</mat-icon>
+                  <span>{{ selectedImage()?.fileName }}</span>
+                  <span class="meta-sep">·</span>
+                  <span>{{ formatFileSize(selectedImage()!.fileSize) }}</span>
+                </div>
+              }
+
+              <button
+                type="button"
+                mat-stroked-button
+                class="replace-btn"
+                (click)="clearImage()"
+              >
+                <mat-icon>swap_horiz</mat-icon>
+                Замінити зображення
+              </button>
+            </div>
+          }
+
+          @if (imageError()) {
+            <p class="image-error">
+              <mat-icon>error_outline</mat-icon>
+              {{ imageError() }}
+            </p>
+          }
+        </section>
+
+        <div class="form-actions">
+          <button
+            type="button"
+            mat-stroked-button
+            class="cancel-btn"
+            (click)="goBack()"
+            [disabled]="isSaving()"
+          >
+            Скасувати
+          </button>
+          <button
+            type="submit"
+            mat-flat-button
+            class="save-btn"
+            [disabled]="isSaving() || form.invalid || !selectedImage()"
+          >
+            @if (isSaving()) {
+              <mat-spinner diameter="18"></mat-spinner>
+              <span>Збереження...</span>
+            } @else {
+              <mat-icon>save</mat-icon>
+              <span>Зберегти</span>
+            }
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+</div>
