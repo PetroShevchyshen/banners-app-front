@@ -1,59 +1,58 @@
-# BannersAppFront
+# Banners App Front
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Angular 21 frontend application для управління банерами.
 
-## Development server
+## 📋 Передумови
 
-To start a local development server, run:
+- **Node.js** версія 20+
+- **npm** версія 11.9.0+
 
-```bash
-ng serve
-```
+## 🚀 Швидкий старт
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### 1. Встановлення залежностей
 
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 2. Запуск development сервера
 
 ```bash
-ng generate --help
+npm start
 ```
 
-## Building
+Додаток буде доступний за адресою: **http://localhost:4200/**
 
-To build the project run:
+Сторінка автоматично перезавантажується при змінах вихідного коду.
 
-```bash
-ng build
+## 📚 Доступні команди
+
+| Команда         | Опис                                       |
+| --------------- | ------------------------------------------ |
+| `npm start`     | Запуск development сервера                 |
+| `npm run build` | Збірка для production (`dist/` директорія) |
+| `npm run watch` | Збірка з відстеженням змін                 |
+| `npm test`      | Запуск тестів (Vitest)                     |
+
+## 📂 Структура проекту
+
+```
+.
+├── src/              # Вихідний код
+├── public/           # Статичні файли
+├── angular.json      # Конфігурація Angular
+├── tsconfig.json     # Конфігурація TypeScript
+└── package.json      # Залежності проекту
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 🛠 Технологічний стек
 
-## Running unit tests
+- **Angular**: 21.2.0
+- **Angular Material**: 21.2.0
+- **TypeScript**: 5.9.2
+- **RxJS**: 7.8.0
+- **Vitest**: Тестування
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## 📖 Додаткові ресурси
 
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Більше інформації про Angular CLI: [Angular CLI Documentation](https://angular.dev/tools/cli)
