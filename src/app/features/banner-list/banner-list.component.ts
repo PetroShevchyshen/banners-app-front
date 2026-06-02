@@ -67,7 +67,7 @@ export class BannerListComponent {
       width: '400px',
       data: {
         title: 'Видалити банер',
-        message: `Ви впевнені, що хочете видалити банер "${banner.name}"? Цю дію не можна скасувати.`,
+        message: `Ви впевнені, що хочете видалити банер "${banner.title}"? Цю дію не можна скасувати.`,
         confirmLabel: 'Видалити',
         cancelLabel: 'Скасувати',
       },

@@ -4,7 +4,7 @@
     @if (!imageError()) {
       <img
         [src]="imageUrl()"
-        [alt]="banner().name"
+        [alt]="banner().title"
         (error)="onImageError()"
       />
     } @else {
@@ -34,14 +34,14 @@
   </div>
 
   <div class="card-body">
-    <h3 class="card-title">{{ banner().name }}</h3>
+    <h3 class="card-title">{{ banner().title }}</h3>
     <div class="card-meta">
       <span class="card-date">
         <mat-icon class="meta-icon">schedule</mat-icon>
         {{ formatDate(banner().updatedAt) }}
       </span>
       <span class="card-type">
-        {{ banner().imageMimeType.split('/')[1].toUpperCase() }}
+        {{ imageMainType }}
       </span>
     </div>
   </div>

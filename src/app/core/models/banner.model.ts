@@ -1,6 +1,6 @@
 export interface Banner {
   id: string;
-  name: string;
+  title: string;
   imageBase64: string;
   imageMimeType: string;
   createdAt: string;
@@ -8,7 +8,7 @@ export interface Banner {
 }
 
 export interface CreateBannerPayload {
-  name: string;
+  title: string;
   imageBase64: string;
   imageMimeType: string;
 }

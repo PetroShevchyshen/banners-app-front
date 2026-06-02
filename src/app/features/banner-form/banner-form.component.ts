@@ -60,11 +60,11 @@ export class BannerFormComponent implements OnInit {
 
   loading$ = this.bannerState.loading;
 
-  nameControl = computed(() => this.form?.get('name'));
+  nameControl = computed(() => this.form?.get('title'));
 
   ngOnInit(): void {
     this.form = this.fb.group({
-      name: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
+      title: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(100)]],
     });
 
     this.editId = this.route.snapshot.paramMap.get('id');
@@ -81,7 +81,7 @@ export class BannerFormComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (banner) => {
-          this.form.patchValue({ name: banner.name });
+          this.form.patchValue({ title: banner.title });
           this.imagePreviewUrl.set(banner.imageBase64);
           this.selectedImage.set({
             base64: banner.imageBase64,
@@ -167,7 +167,7 @@ export class BannerFormComponent implements OnInit {
 
     this.isSaving.set(true);
     const payload = {
-      name: this.form.value.name,
+      title: this.form.value.title,
       imageBase64: currentImage.base64,
       imageMimeType: currentImage.mimeType,
     };

@@ -33,6 +33,14 @@ export class BannerCardComponent {
     this.imageError.set(true);
   }
 
+  get imageMainType(): string {
+    const base64 = this.banner()?.imageBase64;
+    if (!base64) return '';
+
+    const match = base64.match(/data:image\/([^;]+);base64/);
+    return match?.[1]?.toUpperCase() ?? '';
+  }
+
   formatDate(dateString: string): string {
     if (!dateString) return '';
     return new Date(dateString).toLocaleDateString('uk-UA', {
